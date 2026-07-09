@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','السحوبات')
+@section('content')
+<div class="card"><h2>طلبات السحب</h2><form><select name="status"><option value="">كل الحالات</option>@foreach(['pending','approved','rejected','paid'] as $s)<option value="{{ $s }}" @selected($status===$s)>{{ $s }}</option>@endforeach</select><br><br><button>فلترة</button></form></div>
+<div class="card"><table><tr><th>#</th><th>المستخدم</th><th>النقاط</th><th>المبلغ</th><th>طريقة الدفع</th><th>الحالة</th><th>إجراءات</th></tr>@foreach($withdrawals as $w)<tr><td>{{ $w->id }}</td><td>{{ $w->user?->name }}</td><td>{{ $w->amount_points }}</td><td>{{ $w->amount_money }}</td><td>{{ $w->payout_method }}<br><span class="small">{{ $w->payout_account }}</span></td><td>{{ $w->status }}</td><td><form class="inline" method="post" action="{{ route('admin.withdrawals.approve',$w) }}">@csrf<button class="green">قبول</button></form><form class="inline" method="post" action="{{ route('admin.withdrawals.paid',$w) }}">@csrf<button class="gold">تم الدفع</button></form><form method="post" action="{{ route('admin.withdrawals.reject',$w) }}">@csrf<input name="reject_reason" placeholder="سبب الرفض"><button class="red">رفض</button></form></td></tr>@endforeach</table><br>{{ $withdrawals->links() }}</div>
+@endsection

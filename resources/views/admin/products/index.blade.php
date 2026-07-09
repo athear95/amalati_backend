@@ -1,0 +1,6 @@
+@extends('admin.layout')
+@section('title','المتجر')
+@section('content')
+<div class="card"><h2>إضافة منتج</h2><form method="post" action="{{ route('admin.products.store') }}">@csrf<div class="row"><select name="product_category_id"><option value="">بدون قسم</option>@foreach($categories as $c)<option value="{{ $c->id }}">{{ $c->name }}</option>@endforeach</select><input name="name" placeholder="اسم المنتج"><input name="image_url" placeholder="رابط الصورة"><input name="price_points" type="number" placeholder="السعر بالنقاط"><input name="price_money" type="number" step="0.01" placeholder="السعر بالدينار"><input name="stock" type="number" placeholder="الكمية"><button>إضافة</button></div><br><textarea name="description" placeholder="الوصف"></textarea></form></div>
+<div class="card"><table><tr><th>المنتج</th><th>القسم</th><th>النقاط</th><th>الدينار</th><th>الكمية</th><th>الحالة</th><th></th></tr>@foreach($products as $p)<tr><td>{{ $p->name }}</td><td>{{ $p->category?->name }}</td><td>{{ $p->price_points }}</td><td>{{ $p->price_money }}</td><td>{{ $p->stock }}</td><td>{{ $p->is_active ? 'مفعل':'متوقف' }}</td><td><form method="post" action="{{ route('admin.products.toggle',$p) }}">@csrf<button>تبديل</button></form></td></tr>@endforeach</table><br>{{ $products->links() }}</div>
+@endsection
